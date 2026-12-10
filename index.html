@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="BENFERDI Vêtements Hommes shop test app">
+<link rel="manifest" href="manifest.json">
+<title>BENFERDI | Vêtements Hommes</title>
+<style>
+:root{--bg:#f4f4f4;--ink:#111;--muted:#666;--line:#ddd;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+header{background:#111;color:white;padding:18px 16px;position:sticky;top:0;z-index:4}
+.brand{font-size:25px;font-weight:1000;letter-spacing:2px;text-transform:uppercase;text-shadow:2px 2px #555,-1px -1px #aaa}
+.sub{font-size:11px;letter-spacing:3px;margin-top:4px;color:#ddd}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#222}
+nav button{white-space:nowrap;background:#444;color:#fff;border:0;padding:10px 12px;border-radius:7px}
+nav button.active{background:#fff;color:#111;font-weight:bold}
+main{max-width:850px;margin:auto;padding:14px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 9px}
+label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:8px;font-size:16px;background:white}
+button.primary{background:#111;color:white;border:0;border-radius:8px;padding:12px 15px;font-weight:bold}
+button.secondary{background:#eee;color:#111;border:1px solid #ccc;border-radius:8px;padding:10px}
+button.danger{background:#9c1717;color:#fff;border:0;border-radius:8px;padding:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#111;color:#fff;border-radius:10px;padding:14px}.stat b{font-size:22px;display:block;margin-top:5px}
+small,.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.row:last-child{border:0}.pill{font-size:11px;background:#eee;padding:4px 7px;border-radius:20px}
+#reader{width:100%;max-width:500px;margin:10px auto;background:#111;border-radius:10px;overflow:hidden;min-height:50px}
+#barcodePrint{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.labelprint{border:1px dashed #aaa;background:white;padding:8px;text-align:center;break-inside:avoid}
+.labelprint strong{font-size:13px;letter-spacing:1px}.labelprint svg{width:100%;height:55px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid #eee;padding:8px}
+.notice{background:#f0f0f0;border-left:4px solid #111;padding:10px;border-radius:5px;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media print{body *{visibility:hidden}#barcodePrint,#barcodePrint *{visibility:visible}#barcodePrint{position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(3,1fr)}.labelprint{border:1px dashed #aaa;margin:3px}}
+</style>
+</head>
+<body>
+<header><div class="brand">BENFERDI</div><div class="sub">VÊTEMENTS HOMMES · SHOP MANAGEMENT</div></header>
+<nav>
+<button class="active" data-tab="home">Accueil</button><button data-tab="products">Produits</button><button data-tab="scan">Scanner</button><button data-tab="debts">Dettes</button><button data-tab="labels">Étiquettes</button><button data-tab="settings">Paramètres</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="grid">
+<div class="stat">Articles disponibles<b id="sStock">0</b></div><div class="stat">Ventes enregistrées<b id="sSales">0</b></div><div class="stat">Dettes restantes<b id="sDebt">0 DA</b></div><div class="stat">Alertes de paiement<b id="sAlerts">0</b></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>Bienvenue chez BENFERDI</h2><p class="muted">Prototype de test local. Ajoutez des articles, générez leurs codes-barres, puis scannez-les avec votre téléphone.</p><div class="notice">Les données restent sur cet appareil. Elles ne sont pas encore synchronisées entre Android et iPhone. N'utilisez pas encore de vraies données commerciales.</div></div>
+<div class="card"><h2>Dettes à surveiller</h2><div id="homeDebts">Aucune dette.</div></div>
+</section>
+<section id="products" class="panel">
+<div class="card"><h2>Ajouter un modèle de vêtement</h2>
+<label>Nom du produit</label><input id="pName" placeholder="Ex. T-shirt polo noir">
+<div class="grid"><div><label>Catégorie</label><input id="pCat" placeholder="T-shirt"></div><div><label>Taille</label><input id="pSize" placeholder="L"></div><div><label>Couleur</label><input id="pColor" placeholder="Noir"></div><div><label>Quantité reçue</label><input id="pQty" type="number" min="1" value="1"></div><div><label>Prix d'achat (DA)</label><input id="pCost" type="number" min="0" value="0"></div><div><label>Prix de vente (DA)</label><input id="pPrice" type="number" min="0" value="0"></div></div>
+<div class="actions"><button class="primary" onclick="addProduct()">Créer les articles et codes</button></div></div>
+<div class="card"><h2>Inventaire</h2><div id="productList">Aucun article pour le moment.</div></div>
+</section>
+<section id="scan" class="panel">
+<div class="card"><h2>Scanner un article</h2><p class="muted">Autorisez l'accès à la caméra. Utilisez le code-barres imprimé ou saisissez son identifiant manuellement.</p>
+<div id="reader"></div><div class="actions"><button class="primary" onclick="startScan()">Démarrer la caméra</button><button class="secondary" onclick="stopScan()">Arrêter</button></div>
+<label>Identifiant du code-barres</label><input id="manualCode" placeholder="Ex. BEN000001"><div class="actions"><button class="primary" onclick="lookupManual()">Rechercher l'article</button></div><div id="scanResult"></div></div>
+<div class="card"><h2>Enregistrer une vente</h2><div id="cartInfo" class="muted">Scannez un article pour commencer.</div><label>Mode de paiement</label><select id="payType" onchange="toggleDebt()"><option value="cash">Espèces</option><option value="debt">À crédit (dette)</option></select>
+<div id="debtFields" style="display:none"><label>Nom du client</label><input id="dName" placeholder="Nom du client"><label>Téléphone</label><input id="dPhone" type="tel" placeholder="Numéro de téléphone"><label>Date limite de paiement</label><input id="dDue" type="date"></div>
+<div class="actions"><button class="primary" onclick="sellScanned()">Confirmer la vente</button></div></div>
+</section>
+<section id="debts" class="panel"><div class="card"><h2>Dettes clients</h2><div id="debtList">Aucune dette.</div></div></section>
+<section id="labels" class="panel"><div class="card"><h2>Générer et imprimer les étiquettes</h2><p class="muted">Sélectionnez les articles créés. L'impression ouvre la boîte de dialogue d'impression du téléphone ou de l'ordinateur.</p><div class="actions"><button class="primary" onclick="printLabels()">Imprimer toutes les étiquettes disponibles</button></div></div><div id="barcodePrint"></div></section>
+<section id="settings" class="panel">
+<div class="card"><h2>Sauvegarde</h2><p class="muted">Télécharge une copie JSON des données de cet appareil.</p><button class="primary" onclick="backup()">Télécharger la sauvegarde</button></div>
+<div class="card"><h2>Réinitialisation propriétaire</h2><p class="notice">Prototype de test uniquement. Le PIN initial est 0000. Ce verrou local n'est pas une sécurité suffisante pour une vraie boutique.</p><label>PIN propriétaire</label><input id="resetPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><div class="actions"><button class="danger" onclick="resetAll()">REMISE À ZÉRO</button></div></div>
+<div class="card"><h2>À propos</h2><p>BENFERDI Vêtements Hommes · Prototype local. Les mises à jour futures conserveront les données grâce à des migrations et sauvegardes, à développer avant usage réel.</p></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+const KEY='benferdi_test_data_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[],"debts":[],"next":1}');
+let scanned=null,scannerStream=null,scanTimer=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function money(n){return Number(n||0).toLocaleString('fr-FR')+' DA'}
+function id(){return 'BEN'+String(db.next++).padStart(6,'0')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');if(b.dataset.tab==='labels')renderLabels()});
+function addProduct(){
+ let name=pName.value.trim(),qty=Math.max(1,Math.min(500,Number(pQty.value)||1));
+ if(!name){alert('Entrez le nom du produit.');return}
+ for(let i=0;i<qty;i++)db.items.push({id:id(),name,cat:pCat.value.trim(),size:pSize.value.trim(),color:pColor.value.trim(),cost:Number(pCost.value)||0,price:Number(pPrice.value)||0,status:'available',created:new Date().toISOString()});
+ save();pName.value='';pQty.value=1;alert(qty+' article(s) créé(s). Codes uniques générés.');
+}
+function render(){
+ sStock.textContent=db.items.filter(x=>x.status==='available').length;
+ sSales.textContent=db.sales.length;
+ sDebt.textContent=money(db.debts.reduce((a,d)=>a+d.balance,0));
+ sAlerts.textContent=db.debts.filter(d=>d.balance>0&&d.due<=new Date().toISOString().slice(0,10)).length;
+ productList.innerHTML=db.items.length?db.items.slice().reverse().map(x=>`<div class="row"><div><b>${esc(x.name)}</b><br><small>${esc(x.size)} · ${esc(x.color)} · ${x.id}</small></div><div><b>${money(x.price)}</b><br><span class="pill">${x.status==='available'?'Disponible':x.status==='sold'?'Vendu':x.status}</span></div></div>`).join(''):'Aucun article.';
+ debtList.innerHTML=db.debts.length?db.debts.slice().reverse().map((d,i)=>`<div class="row"><div><b>${esc(d.name)}</b><br><small>${esc(d.phone)} · Échéance ${d.due}</small><br><small>${d.balance>0&&d.due<=new Date().toISOString().slice(0,10)?'EN RETARD / À PAYER':'En attente'}</small></div><div><b>${money(d.balance)}</b><br><button class="secondary" onclick="collect(${db.debts.length-1-i})">Encaisser paiement</button></div></div>`).join(''):'Aucune dette.';
+ let due=db.debts.filter(d=>d.balance>0&&d.due<=new Date().toISOString().slice(0,10));
+ homeDebts.innerHTML=due.length?due.map(d=>`<div class="row"><b>${esc(d.name)}</b><span>${money(d.balance)} · ${d.due}</span></div>`).join(''):'Aucune dette arrivée à échéance.';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderLabels(){
+ barcodePrint.innerHTML=db.items.map(x=>`<div class="labelprint"><strong>BENFERDI</strong><svg id="bc_${x.id}"></svg><div style="font-size:12px;font-weight:bold">${x.id}</div><div style="font-size:10px">${esc(x.name)} · ${esc(x.size)} · ${esc(x.color)}</div></div>`).join('');
+ if(window.JsBarcode)db.items.forEach(x=>{try{JsBarcode('#bc_'+x.id,x.id,{format:'CODE128',displayValue:false,margin:2,height:42,width:1.5})}catch(e){}});
+}
+function printLabels(){renderLabels();setTimeout(()=>window.print(),300)}
+function lookupManual(){lookup(manualCode.value.trim().toUpperCase())}
+function lookup(code){
+ let x=db.items.find(i=>i.id===code);
+ scanned=x||null;
+ scanResult.innerHTML=x?`<div class="notice"><b>${esc(x.name)}</b><br>${esc(x.size)} · ${esc(x.color)}<br>Prix : ${money(x.price)}<br>Code : ${x.id}<br>Statut : ${x.status}</div>`:'<div class="notice">Code introuvable.</div>';
+ cartInfo.textContent=x?`${x.name} · ${x.id} · ${money(x.price)}`:'Aucun article sélectionné.';
+}
+function sellScanned(){
+ if(!scanned){alert('Scannez ou recherchez un article.');return}
+ if(scanned.status!=='available'){alert('Cet article n’est pas disponible.');return}
+ let type=payType.value, debt=null;
+ if(type==='debt'){
+  let name=dName.value.trim(),phone=dPhone.value.trim(),due=dDue.value;
+  if(!name||!phone||!due){alert('Pour une vente à crédit, le nom, le téléphone et la date limite sont obligatoires.');return}
+  debt={name,phone,due,amount:scanned.price,balance:scanned.price,payments:[]};
+  db.debts.push(debt);
+ }
+ scanned.status='sold';db.sales.push({itemId:scanned.id,amount:scanned.price,type,date:new Date().toISOString()});
+ let sold=scanned;scanned=null;save();scanResult.innerHTML='<div class="notice">Vente enregistrée : '+esc(sold.id)+'</div>';cartInfo.textContent='Scannez le prochain article.';manualCode.value='';
+}
+function toggleDebt(){debtFields.style.display=payType.value==='debt'?'block':'none'}
+function collect(i){let d=db.debts[i],v=Number(prompt('Montant reçu (DA). Solde : '+d.balance));if(!Number.isFinite(v)||v<=0||v>d.balance){alert('Montant invalide.');return}d.balance-=v;d.payments.push({amount:v,date:new Date().toISOString()});save()}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='benferdi-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function resetAll(){if(resetPin.value!=='0000'){alert('PIN incorrect. PIN prototype initial : 0000');return}if(!confirm('Attention : supprimer les articles, ventes et dettes de cet appareil ? Téléchargez une sauvegarde avant de continuer.'))return;backup();db={items:[],sales:[],debts:[],next:1};save();resetPin.value='';alert('Données de test réinitialisées.')}
+async function startScan(){
+ if(!('BarcodeDetector'in window)){alert('La lecture caméra native n’est pas disponible sur ce navigateur. Utilisez la saisie manuelle pour ce test. Une bibliothèque de lecture compatible sera intégrée à la prochaine étape.');return}
+ try{let detector=new BarcodeDetector({formats:['code_128']});scannerStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});let video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.srcObject=scannerStream;reader.innerHTML='';reader.appendChild(video);async function tick(){if(!scannerStream)return;try{let codes=await detector.detect(video);if(codes.length){lookup(codes[0].rawValue);stopScan();return}}catch(e){}scanTimer=setTimeout(tick,250)}tick()}catch(e){alert('Impossible d’ouvrir la caméra. Vérifiez l’autorisation caméra et utilisez HTTPS.')}
+}
+function stopScan(){if(scannerStream){scannerStream.getTracks().forEach(t=>t.stop());scannerStream=null}if(scanTimer)clearTimeout(scanTimer)}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
