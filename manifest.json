@@ -1,9 +1,26 @@
 {
-  "name": "BENFERDI V\u00eatements Hommes",
+  "id": "./",
+  "name": "BENFERDI Vêtements Hommes",
   "short_name": "BENFERDI",
+  "description": "Gestion de boutique BENFERDI",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f4f4",
-  "theme_color": "#111111",
-  "icons": []
+  "orientation": "portrait-primary",
+  "background_color": "#0d1711",
+  "theme_color": "#101713",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

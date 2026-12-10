@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111"><meta name="description" content="BENFERDI Vêtements Hommes shop test app">
+<meta name="theme-color" content="#101713"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BENFERDI"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="logo.svg"><meta name="description" content="BENFERDI Vêtements Hommes shop test app">
 <link rel="manifest" href="manifest.json">
-<title>BENFERDI | Vêtements Hommes</title>
+<title>BENFERDI — Vêtements Hommes</title>
 <style>
-:root{--bg:#f4f4f4;--ink:#111;--muted:#666;--line:#ddd;--card:#fff}
+:root{--bg:#f3f5f4;--ink:#111915;--muted:#64716a;--line:#dce4df;--card:#fff;--green:#16834b;--green-soft:#e6f6ec;--red:#bd3333;--amber:#a56a13}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-header{background:#111;color:white;padding:18px 16px;position:sticky;top:0;z-index:4}
-.brand{font-size:25px;font-weight:1000;letter-spacing:2px;text-transform:uppercase;text-shadow:2px 2px #555,-1px -1px #aaa}
+header{background:linear-gradient(125deg,#101713,#1d3025);color:white;padding:18px 16px;position:sticky;top:0;z-index:4}
+.brand{font-size:27px;font-weight:1000;letter-spacing:2.5px;text-transform:uppercase;text-shadow:2px 2px #000;display:flex;align-items:center;gap:10px}.brand:before{display:none}.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px}
 .sub{font-size:11px;letter-spacing:3px;margin-top:4px;color:#ddd}
 nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#222}
 nav button{white-space:nowrap;background:#444;color:#fff;border:0;padding:10px 12px;border-radius:7px}
-nav button.active{background:#fff;color:#111;font-weight:bold}
+nav button.active{background:#1fa45d;color:#fff;font-weight:bold}
 main{max-width:850px;margin:auto;padding:14px}
 .panel{display:none}.panel.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 9px}
 label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}
 input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:8px;font-size:16px;background:white}
-button.primary{background:#111;color:white;border:0;border-radius:8px;padding:12px 15px;font-weight:bold}
+button.primary{background:#16834b;color:white;border:0;border-radius:8px;padding:12px 15px;font-weight:bold}
 button.secondary{background:#eee;color:#111;border:1px solid #ccc;border-radius:8px;padding:10px}
 button.danger{background:#9c1717;color:#fff;border:0;border-radius:8px;padding:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -33,22 +33,22 @@ small,.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;
 .labelprint{border:1px dashed #aaa;background:white;padding:8px;text-align:center;break-inside:avoid}
 .labelprint strong{font-size:13px;letter-spacing:1px}.labelprint svg{width:100%;height:55px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid #eee;padding:8px}
-.notice{background:#f0f0f0;border-left:4px solid #111;padding:10px;border-radius:5px;font-size:13px}
+.notice{background:#f0f0f0;border-left:4px solid #16834b;padding:10px;border-radius:8px;font-size:13px}.scan-result{background:linear-gradient(135deg,#e5f8ec,#f5fff8);border:2px solid #20a45a;border-radius:15px;padding:18px;margin-top:14px;color:#12452a;box-shadow:0 5px 18px #16834b18}.scan-result .scan-name{font-size:25px;font-weight:900;line-height:1.15;margin-bottom:8px}.scan-result .scan-price{font-size:27px;font-weight:900;color:#08783b;margin:10px 0}.scan-result .scan-meta{font-size:16px;font-weight:700;margin:5px 0}.scan-result .scan-status{display:inline-block;background:#16834b;color:white;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:800;margin-top:6px}.scan-result.unavailable{background:#fff0ef;border-color:#bd3333;color:#702020}.scan-result.unavailable .scan-price{color:#bd3333}.stat.green{background:#16834b}.expense-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.expense-amount{font-weight:900;color:#bd3333}.install-hint{background:#e7f6ed;border:1px solid #b9e5c9;padding:12px;border-radius:10px;color:#14552e}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media print{body *{visibility:hidden}#barcodePrint,#barcodePrint *{visibility:visible}#barcodePrint{position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(3,1fr)}.labelprint{border:1px dashed #aaa;margin:3px}}
 </style>
 </head>
 <body>
-<header><div class="brand">BENFERDI</div><div class="sub">VÊTEMENTS HOMMES · SHOP MANAGEMENT</div></header>
+<header><div class="brand"><img src="logo.svg" alt="Logo BENFERDI">BENFERDI</div><div class="sub">VÊTEMENTS HOMMES · SHOP MANAGEMENT</div></header>
 <nav>
-<button class="active" data-tab="home">Accueil</button><button data-tab="products">Produits</button><button data-tab="scan">Scanner</button><button data-tab="debts">Dettes</button><button data-tab="labels">Étiquettes</button><button data-tab="settings">Paramètres</button>
+<button class="active" data-tab="home">Accueil</button><button data-tab="products">Produits</button><button data-tab="scan">Scanner</button><button data-tab="debts">Dettes</button><button data-tab="expenses">Dépenses</button><button data-tab="labels">Étiquettes</button><button data-tab="settings">Paramètres</button>
 </nav>
 <main>
 <section id="home" class="panel active">
 <div class="grid">
-<div class="stat">Articles disponibles<b id="sStock">0</b></div><div class="stat">Ventes enregistrées<b id="sSales">0</b></div><div class="stat">Dettes restantes<b id="sDebt">0 DA</b></div><div class="stat">Alertes de paiement<b id="sAlerts">0</b></div>
+<div class="stat">Articles disponibles<b id="sStock">0</b></div><div class="stat">Ventes enregistrées<b id="sSales">0</b></div><div class="stat">Dettes restantes<b id="sDebt">0 DA</b></div><div class="stat">Alertes de paiement<b id="sAlerts">0</b></div><div class="stat">Dépenses<b id="sExpenses">0 DA</b></div><div class="stat green">Bénéfice net estimé<b id="sNet">0 DA</b></div>
 </div>
-<div class="card" style="margin-top:12px"><h2>Bienvenue chez BENFERDI</h2><p class="muted">Prototype de test local. Ajoutez des articles, générez leurs codes-barres, puis scannez-les avec votre téléphone.</p><div class="notice">Les données restent sur cet appareil. Elles ne sont pas encore synchronisées entre Android et iPhone. N'utilisez pas encore de vraies données commerciales.</div></div>
+<div class="card" style="margin-top:12px"><h2>Bienvenue chez BENFERDI</h2><p class="muted">BENFERDI · Gestion de boutique. Ajoutez vos articles, gérez les ventes et suivez les dépenses.</p><div class="notice">Les données restent sur cet appareil. Elles ne sont pas encore synchronisées entre Android et iPhone. N'utilisez pas encore de vraies données commerciales.</div></div>
 <div class="card"><h2>Dettes à surveiller</h2><div id="homeDebts">Aucune dette.</div></div>
 </section>
 <section id="products" class="panel">
@@ -67,17 +67,26 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;b
 <div class="actions"><button class="primary" onclick="sellScanned()">Confirmer la vente</button></div></div>
 </section>
 <section id="debts" class="panel"><div class="card"><h2>Dettes clients</h2><div id="debtList">Aucune dette.</div></div></section>
+<section id="expenses" class="panel">
+<div class="card"><h2>Dépenses</h2><p class="muted">Saisissez uniquement le montant et une remarque. La date est enregistrée automatiquement.</p>
+<label>Montant (DA)</label><input id="expenseAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 25000">
+<label>Remarque</label><input id="expenseNote" maxlength="180" placeholder="Ex. salaire, loyer, électricité…">
+<div class="actions"><button class="primary" onclick="addExpense()">Enregistrer la dépense</button></div></div>
+<div class="card"><h2>Historique des dépenses</h2><div id="expenseList">Aucune dépense enregistrée.</div></div>
+<div class="card"><h2>Résultat estimé</h2><div class="row"><span>Chiffre d'affaires enregistré</span><b id="expenseRevenue">0 DA</b></div><div class="row"><span>Coût d'achat des articles vendus</span><b id="expenseCogs">0 DA</b></div><div class="row"><span>Bénéfice brut estimé</span><b id="expenseGross">0 DA</b></div><div class="row"><span>Total des dépenses</span><b id="expenseTotal">0 DA</b></div><div class="row"><strong>Bénéfice net estimé</strong><strong id="expenseNet" style="color:#16834b;font-size:22px">0 DA</strong></div><p class="muted" style="font-size:12px">Estimation basée sur les prix d'achat saisis pour les articles vendus. Les fournisseurs, consignations, retours, impôts et autres ajustements ne sont pas encore intégrés.</p></div>
+</section>
 <section id="labels" class="panel"><div class="card"><h2>Générer et imprimer les étiquettes</h2><p class="muted">Sélectionnez les articles créés. L'impression ouvre la boîte de dialogue d'impression du téléphone ou de l'ordinateur.</p><div class="actions"><button class="primary" onclick="printLabels()">Imprimer toutes les étiquettes disponibles</button></div></div><div id="barcodePrint"></div></section>
 <section id="settings" class="panel">
-<div class="card"><h2>Sauvegarde</h2><p class="muted">Télécharge une copie JSON des données de cet appareil.</p><button class="primary" onclick="backup()">Télécharger la sauvegarde</button></div>
+<div class="card"><h2>Installation</h2><div id="installArea" class="install-hint">Sur Android : menu Chrome ⋮ → Installer l’application, si proposé. Sur iPhone : Safari → Partager → Sur l’écran d’accueil.</div><div class="actions"><button id="installBtn" class="primary" style="display:none" onclick="installApp()">Installer BENFERDI</button></div></div><div class="card"><h2>Sauvegarde</h2><p class="muted">Télécharge une copie JSON des données de cet appareil.</p><button class="primary" onclick="backup()">Télécharger la sauvegarde</button></div>
 <div class="card"><h2>Réinitialisation propriétaire</h2><p class="notice">Prototype de test uniquement. Le PIN initial est 0000. Ce verrou local n'est pas une sécurité suffisante pour une vraie boutique.</p><label>PIN propriétaire</label><input id="resetPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><div class="actions"><button class="danger" onclick="resetAll()">REMISE À ZÉRO</button></div></div>
-<div class="card"><h2>À propos</h2><p>BENFERDI Vêtements Hommes · Prototype local. Les mises à jour futures conserveront les données grâce à des migrations et sauvegardes, à développer avant usage réel.</p></div>
+<div class="card"><h2>À propos</h2><p>BENFERDI Vêtements Hommes · Application locale BENFERDI. Les données restent enregistrées sur cet appareil. La synchronisation sécurisée entre appareils nécessite encore un serveur.</p></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const KEY='benferdi_test_data_v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[],"debts":[],"next":1}');
+db.items ||= []; db.sales ||= []; db.debts ||= []; db.expenses ||= []; db.next ||= 1;
 let scanned=null,scannerStream=null,scanTimer=null;
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function money(n){return Number(n||0).toLocaleString('fr-FR')+' DA'}
@@ -98,7 +107,19 @@ function render(){
  debtList.innerHTML=db.debts.length?db.debts.slice().reverse().map((d,i)=>`<div class="row"><div><b>${esc(d.name)}</b><br><small>${esc(d.phone)} · Échéance ${d.due}</small><br><small>${d.balance>0&&d.due<=new Date().toISOString().slice(0,10)?'EN RETARD / À PAYER':'En attente'}</small></div><div><b>${money(d.balance)}</b><br><button class="secondary" onclick="collect(${db.debts.length-1-i})">Encaisser paiement</button></div></div>`).join(''):'Aucune dette.';
  let due=db.debts.filter(d=>d.balance>0&&d.due<=new Date().toISOString().slice(0,10));
  homeDebts.innerHTML=due.length?due.map(d=>`<div class="row"><b>${esc(d.name)}</b><span>${money(d.balance)} · ${d.due}</span></div>`).join(''):'Aucune dette arrivée à échéance.';
+ let revenue=db.sales.reduce((a,s)=>a+Number(s.amount||0),0);
+ let cogs=db.sales.reduce((a,s)=>{let item=db.items.find(x=>x.id===s.itemId);return a+Number(item?.cost||0)},0);
+ let expenses=db.expenses.reduce((a,e)=>a+Number(e.amount||0),0),gross=revenue-cogs,net=gross-expenses;
+ if(typeof sExpenses!=='undefined')sExpenses.textContent=money(expenses);
+ if(typeof sNet!=='undefined')sNet.textContent=money(net);
+ if(typeof expenseRevenue!=='undefined')expenseRevenue.textContent=money(revenue);
+ if(typeof expenseCogs!=='undefined')expenseCogs.textContent=money(cogs);
+ if(typeof expenseGross!=='undefined')expenseGross.textContent=money(gross);
+ if(typeof expenseTotal!=='undefined')expenseTotal.textContent=money(expenses);
+ if(typeof expenseNet!=='undefined'){expenseNet.textContent=money(net);expenseNet.style.color=net>=0?'#16834b':'#bd3333'}
+ if(typeof expenseList!=='undefined')expenseList.innerHTML=db.expenses.length?db.expenses.slice().reverse().map(e=>`<div class="expense-row"><div><b>${esc(e.note||'Dépense')}</b><br><small>${new Date(e.date).toLocaleString('fr-FR')}</small></div><div class="expense-amount">− ${money(e.amount)}</div></div>`).join(''):'Aucune dépense enregistrée.';
 }
+function addExpense(){let amount=Number(expenseAmount.value);if(!Number.isFinite(amount)||amount<=0){alert('Entrez un montant valide.');return}db.expenses.push({id:'EXP'+Date.now(),amount,note:expenseNote.value.trim(),date:new Date().toISOString()});save();expenseAmount.value='';expenseNote.value='';alert('Dépense enregistrée.')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderLabels(){
  barcodePrint.innerHTML=db.items.map(x=>`<div class="labelprint"><strong>BENFERDI</strong><svg id="bc_${x.id}"></svg><div style="font-size:12px;font-weight:bold">${x.id}</div><div style="font-size:10px">${esc(x.name)} · ${esc(x.size)} · ${esc(x.color)}</div></div>`).join('');
@@ -109,7 +130,7 @@ function lookupManual(){lookup(manualCode.value.trim().toUpperCase())}
 function lookup(code){
  let x=db.items.find(i=>i.id===code);
  scanned=x||null;
- scanResult.innerHTML=x?`<div class="notice"><b>${esc(x.name)}</b><br>${esc(x.size)} · ${esc(x.color)}<br>Prix : ${money(x.price)}<br>Code : ${x.id}<br>Statut : ${x.status}</div>`:'<div class="notice">Code introuvable.</div>';
+ scanResult.innerHTML=x?`<div class="scan-result ${x.status==='available'?'':'unavailable'}"><div class="scan-name">${esc(x.name)}</div><div class="scan-meta">${esc(x.size||'—')} · ${esc(x.color||'—')}</div><div class="scan-price">${money(x.price)}</div><div class="scan-meta">Code : ${x.id}</div><span class="scan-status" style="${x.status==='available'?'':'background:#bd3333'}">${x.status==='available'?'DISPONIBLE':x.status==='sold'?'DÉJÀ VENDU':esc(x.status).toUpperCase()}</span></div>`:'<div class="scan-result unavailable"><div class="scan-name">Code introuvable</div><div>Vérifiez l’identifiant et réessayez.</div></div>';
  cartInfo.textContent=x?`${x.name} · ${x.id} · ${money(x.price)}`:'Aucun article sélectionné.';
 }
 function sellScanned(){
@@ -128,12 +149,28 @@ function sellScanned(){
 function toggleDebt(){debtFields.style.display=payType.value==='debt'?'block':'none'}
 function collect(i){let d=db.debts[i],v=Number(prompt('Montant reçu (DA). Solde : '+d.balance));if(!Number.isFinite(v)||v<=0||v>d.balance){alert('Montant invalide.');return}d.balance-=v;d.payments.push({amount:v,date:new Date().toISOString()});save()}
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='benferdi-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
-function resetAll(){if(resetPin.value!=='0000'){alert('PIN incorrect. PIN prototype initial : 0000');return}if(!confirm('Attention : supprimer les articles, ventes et dettes de cet appareil ? Téléchargez une sauvegarde avant de continuer.'))return;backup();db={items:[],sales:[],debts:[],next:1};save();resetPin.value='';alert('Données de test réinitialisées.')}
+function resetAll(){if(resetPin.value!=='0000'){alert('PIN incorrect. PIN prototype initial : 0000');return}if(!confirm('Attention : supprimer les articles, ventes et dettes de cet appareil ? Téléchargez une sauvegarde avant de continuer.'))return;backup();db={items:[],sales:[],debts:[],expenses:[],next:1};save();resetPin.value='';alert('Données de test réinitialisées.')}
+let html5Scanner=null;
 async function startScan(){
- if(!('BarcodeDetector'in window)){alert('La lecture caméra native n’est pas disponible sur ce navigateur. Utilisez la saisie manuelle pour ce test. Une bibliothèque de lecture compatible sera intégrée à la prochaine étape.');return}
- try{let detector=new BarcodeDetector({formats:['code_128']});scannerStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});let video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.srcObject=scannerStream;reader.innerHTML='';reader.appendChild(video);async function tick(){if(!scannerStream)return;try{let codes=await detector.detect(video);if(codes.length){lookup(codes[0].rawValue);stopScan();return}}catch(e){}scanTimer=setTimeout(tick,250)}tick()}catch(e){alert('Impossible d’ouvrir la caméra. Vérifiez l’autorisation caméra et utilisez HTTPS.')}
+ stopScan();
+ if(!navigator.mediaDevices?.getUserMedia){alert('Caméra indisponible. Vérifiez HTTPS et les autorisations du navigateur.');return}
+ try{
+  if(window.Html5Qrcode){
+   reader.innerHTML='<div id="qr-reader-inner" style="width:100%"></div>';
+   html5Scanner=new Html5Qrcode('qr-reader-inner',{formatsToSupport:[Html5QrcodeSupportedFormats.CODE_128]});
+   await html5Scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:150}},(decoded)=>{lookup(String(decoded).trim().toUpperCase());stopScan()},()=>{});
+   return;
+  }
+  if('BarcodeDetector'in window){let detector=new BarcodeDetector({formats:['code_128']});scannerStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});let video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.srcObject=scannerStream;reader.innerHTML='';reader.appendChild(video);await video.play();async function tick(){if(!scannerStream)return;try{let codes=await detector.detect(video);if(codes.length){lookup(codes[0].rawValue);stopScan();return}}catch(e){}scanTimer=setTimeout(tick,250)}tick();return;
+  }
+  alert('Le module de lecture n’a pas pu se charger. Connectez-vous à Internet puis rechargez BENFERDI. La saisie manuelle reste disponible.');
+ }catch(e){stopScan();alert('Impossible d’ouvrir la caméra. Autorisez l’accès caméra et réessayez. ('+(e?.message||'Erreur')+')')}
 }
-function stopScan(){if(scannerStream){scannerStream.getTracks().forEach(t=>t.stop());scannerStream=null}if(scanTimer)clearTimeout(scanTimer)}
+async function stopScan(){if(html5Scanner){try{if(html5Scanner.isScanning)await html5Scanner.stop();await html5Scanner.clear()}catch(e){}html5Scanner=null}if(scannerStream){scannerStream.getTracks().forEach(t=>t.stop());scannerStream=null}if(scanTimer)clearTimeout(scanTimer)}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installBtn.style.display='inline-block'});
+async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;installBtn.style.display='none'}
+if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){installArea.textContent='BENFERDI est ouvert en mode application.'}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 </script>

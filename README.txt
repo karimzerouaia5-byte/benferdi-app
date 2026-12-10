@@ -1,53 +1,40 @@
-BENFERDI VÊTEMENTS HOMMES — PROTOTYPE DE TEST
+BENFERDI — VERSION AMÉLIORÉE DE TEST
 
-CONTENU
-- index.html : application
-- manifest.json : installation PWA
-- sw.js : cache de base pour ouverture hors connexion
+FICHIERS À PUBLIER À LA RACINE DU DÉPÔT GITHUB
+- index.html
+- manifest.json
+- sw.js
+- icon-192.png
+- icon-512.png
+- logo.svg
 
-IMPORTANT
-Ceci est un prototype local de test, pas une application de production.
-Les données sont stockées dans le navigateur de chaque téléphone. Il n'y a PAS de synchronisation entre appareils.
-Le PIN 0000 et la remise à zéro sont uniquement des fonctions de démonstration, non sécurisées pour une boutique réelle.
-La caméra native dépend du navigateur. La détection Code 128 via BarcodeDetector n'est pas disponible sur toutes les versions de Safari iPhone. La saisie manuelle reste disponible. La génération/affichage des codes utilise JsBarcode via CDN et nécessite internet lors du premier chargement.
-Ne pas enregistrer de vraies ventes, dettes ou données de clients.
+AMÉLIORATIONS INCLUSES
+- Nouvelle identité visuelle BENFERDI vert profond / vert vif.
+- Icônes PWA 192 et 512 px et affichage standalone configuré.
+- Résultat de recherche/scannage plus grand, vert lorsque l'article est disponible.
+- Section DÉPENSES : montant + remarque uniquement, date automatique.
+- Estimation du bénéfice brut et net à partir des ventes enregistrées, coûts d'achat et dépenses.
+- Tentative de lecture caméra Code 128 via html5-qrcode, avec BarcodeDetector en secours et saisie manuelle.
+- Données existantes conservées : même clé localStorage que la version précédente. Ne videz pas les données du navigateur.
+- Service worker versionné pour les fichiers de l'application.
 
-INSTALLATION GRATUITE AVEC GITHUB PAGES
-1. Sur le PC, extraire le ZIP.
-2. Aller sur https://github.com et créer un compte gratuit / se connecter.
-3. Cliquer New repository.
-4. Nom : benferdi-app ; choisir Public ; créer.
-5. Cliquer Add file > Upload files.
-6. Ouvrir le dossier extrait et déposer index.html, manifest.json, sw.js et README.txt (les fichiers directement, pas un dossier parent).
-7. Cliquer Commit changes.
-8. Dans le dépôt : Settings > Pages.
-9. Dans Build and deployment, choisir Deploy from a branch.
-10. Branch : main ; Folder : /(root) ; Save.
-11. Attendre la publication, puis ouvrir l'adresse affichée par GitHub Pages. Elle ressemble à https://VOTRE-NOM.github.io/benferdi-app/
+MISE À JOUR GITHUB
+1. Faites d'abord une sauvegarde depuis Paramètres sur chaque appareil contenant des données.
+2. Dans GitHub > dépôt benferdi-app > Add file > Upload files.
+3. Téléversez les six fichiers de l’application ainsi que README.txt (remplacez les anciens fichiers homonymes).
+4. Commit changes.
+5. Attendez le déploiement Pages, puis fermez complètement Chrome et rouvrez le site.
+6. Si l'ancienne version reste affichée, rechargez le site après quelques minutes. Ne supprimez pas les données du site.
 
-INSTALLER SUR ANDROID
-1. Ouvrir l'adresse publiée dans Chrome.
-2. Menu ⋮ > Install app ou Add to Home screen.
-3. Confirmer.
+INSTALLATION ANDROID
+Ouvrez le site dans Chrome. Menu ⋮ > Installer l'application si l'option est proposée. Si Chrome ne propose que Ajouter à l'écran d'accueil, le raccourci reste possible mais ce n'est pas une installation PWA complète.
 
-INSTALLER SUR IPHONE
-1. Ouvrir la même adresse dans Safari.
-2. Bouton Partager > Add to Home Screen > Add.
+LIMITES IMPORTANTES
+- Cette version reste une application locale de test. Chaque appareil garde ses propres données; pas de synchronisation entre PC, Android et iPhone.
+- La caméra dépend de la compatibilité du navigateur, des permissions et du chargement du lecteur externe. Si le lecteur ne se charge pas, la saisie manuelle reste disponible.
+- Le calcul du bénéfice est une estimation simple pour les articles achetés directement. Il ne gère pas encore les fournisseurs/consignations, les retours, impôts, remboursements ni les règles comptables complètes.
+- Pas encore de comptes employés sécurisés, permissions côté serveur, gestion fournisseurs/consignation, retours/approbations, rapprochement caisse, audit sécurisé ni synchronisation hors ligne multi-appareils.
+- Le PIN 0000 reste un verrou de démonstration. Ne pas utiliser cette version pour les opérations commerciales réelles.
 
-TESTS
-1. Ajouter un modèle et choisir quantité 2.
-2. Ouvrir Étiquettes et imprimer les deux étiquettes (ou imprimer en PDF).
-3. Scanner si le navigateur le permet, sinon saisir le code BEN000001.
-4. Enregistrer une vente comptant.
-5. Ajouter un autre article et faire une vente à crédit avec nom, téléphone et échéance.
-6. Ouvrir Dettes et tester un encaissement partiel.
-7. Tester Télécharger la sauvegarde.
-8. Tester remise à zéro uniquement avec des données fictives.
-
-LIMITATIONS À RÉSOUDRE AVANT USAGE RÉEL
-- Authentification et permissions employé sécurisées côté serveur.
-- Synchronisation serveur entre appareils et conflits hors ligne.
-- Lecteur caméra compatible iOS/Android fiable.
-- Gestion complète des retours, fournisseurs, achats, consignment, dépenses et rapports.
-- Sauvegarde automatique, restauration testée et historique d'audit.
-- Sécurité du PIN et de la remise à zéro.
+TESTS RECOMMANDÉS AVANT UTILISATION
+Créer des articles fictifs, faire une vente fictive, vérifier la mise à jour du stock, enregistrer une dépense test (montant et remarque), vérifier l'estimation, faire une sauvegarde. N'utilisez pas de vraies données clients ou financières.
