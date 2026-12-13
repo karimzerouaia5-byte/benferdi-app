@@ -1,40 +1,37 @@
-BENFERDI — VERSION AMÉLIORÉE DE TEST
+BENFERDI — VERSION TEST SÉRIES 1.1
 
-FICHIERS À PUBLIER À LA RACINE DU DÉPÔT GITHUB
-- index.html
-- manifest.json
-- sw.js
-- icon-192.png
-- icon-512.png
-- logo.svg
+CONTENU
+- Application web installable (PWA), logo et icônes BENFERDI.
+- Gestion locale de produits, ventes, dettes, dépenses et sauvegarde JSON.
+- Entrée de stock PAR SÉRIE : sélection rapide S, M, L, XL, 2XL.
+- Quantité indépendante pour chaque taille, sélection multiple et tailles personnalisées (XS, 3XL, 4XL, etc.).
+- Modèles de séries personnalisables et enregistrés sur l'appareil (NORMAL, LARGE, OVERSIZE…).
+- Chaque pièce physique reçoit un identifiant BEN unique et un code-barres Code 128 imprimable.
+- Les pièces d'une même livraison sont liées par une référence de lot.
+- Résultat de scan agrandi et statut disponible / indisponible.
 
-AMÉLIORATIONS INCLUSES
-- Nouvelle identité visuelle BENFERDI vert profond / vert vif.
-- Icônes PWA 192 et 512 px et affichage standalone configuré.
-- Résultat de recherche/scannage plus grand, vert lorsque l'article est disponible.
-- Section DÉPENSES : montant + remarque uniquement, date automatique.
-- Estimation du bénéfice brut et net à partir des ventes enregistrées, coûts d'achat et dépenses.
-- Tentative de lecture caméra Code 128 via html5-qrcode, avec BarcodeDetector en secours et saisie manuelle.
-- Données existantes conservées : même clé localStorage que la version précédente. Ne videz pas les données du navigateur.
-- Service worker versionné pour les fichiers de l'application.
+INSTALLATION / MISE À JOUR GITHUB PAGES
+1. Sauvegardez les données depuis Paramètres sur chaque appareil.
+2. Décompressez le ZIP.
+3. Dans le dépôt GitHub benferdi-app, téléversez le CONTENU du dossier BENFERDI_MASTER_TEST à la racine, en remplaçant les fichiers existants.
+4. Cliquez Commit changes et attendez la publication GitHub Pages.
+5. Fermez complètement l'application installée puis rouvrez-la. Le service worker a une nouvelle version de cache.
+6. Ne désinstallez pas l'application et n'effacez pas les données du site pour mettre à jour.
 
-MISE À JOUR GITHUB
-1. Faites d'abord une sauvegarde depuis Paramètres sur chaque appareil contenant des données.
-2. Dans GitHub > dépôt benferdi-app > Add file > Upload files.
-3. Téléversez les six fichiers de l’application ainsi que README.txt (remplacez les anciens fichiers homonymes).
-4. Commit changes.
-5. Attendez le déploiement Pages, puis fermez complètement Chrome et rouvrez le site.
-6. Si l'ancienne version reste affichée, rechargez le site après quelques minutes. Ne supprimez pas les données du site.
+TEST RAPIDE CONSEILLÉ (DONNÉES FICTIVES)
+1. Produits > nommer un modèle (ex. Polo BENFERDI), couleur noire.
+2. Cliquer S → 2XL. Modifier les quantités, par exemple S=2, M=3, L=5, XL=3, 2XL=2.
+3. Enregistrer la série sous NORMAL si souhaité.
+4. Cliquer Créer la série et générer les codes. Le total attendu est 15 pièces.
+5. Ouvrir Étiquettes et vérifier que chaque pièce possède un identifiant distinct. Imprimer une page de test.
+6. Tester le scan ou la recherche manuelle avec un identifiant affiché dans l'inventaire.
+7. Télécharger une sauvegarde JSON depuis Paramètres.
 
-INSTALLATION ANDROID
-Ouvrez le site dans Chrome. Menu ⋮ > Installer l'application si l'option est proposée. Si Chrome ne propose que Ajouter à l'écran d'accueil, le raccourci reste possible mais ce n'est pas une installation PWA complète.
-
-LIMITES IMPORTANTES
-- Cette version reste une application locale de test. Chaque appareil garde ses propres données; pas de synchronisation entre PC, Android et iPhone.
-- La caméra dépend de la compatibilité du navigateur, des permissions et du chargement du lecteur externe. Si le lecteur ne se charge pas, la saisie manuelle reste disponible.
-- Le calcul du bénéfice est une estimation simple pour les articles achetés directement. Il ne gère pas encore les fournisseurs/consignations, les retours, impôts, remboursements ni les règles comptables complètes.
-- Pas encore de comptes employés sécurisés, permissions côté serveur, gestion fournisseurs/consignation, retours/approbations, rapprochement caisse, audit sécurisé ni synchronisation hors ligne multi-appareils.
-- Le PIN 0000 reste un verrou de démonstration. Ne pas utiliser cette version pour les opérations commerciales réelles.
-
-TESTS RECOMMANDÉS AVANT UTILISATION
-Créer des articles fictifs, faire une vente fictive, vérifier la mise à jour du stock, enregistrer une dépense test (montant et remarque), vérifier l'estimation, faire une sauvegarde. N'utilisez pas de vraies données clients ou financières.
+LIMITES / PRÉCAUTIONS
+- Cette version est un prototype local de test, pas encore le système commercial final.
+- Les données restent sur chaque appareil; aucune synchronisation multi-appareils ni base cloud n'est incluse.
+- Les modèles de séries sont enregistrés localement sur l'appareil où ils sont créés.
+- Le code PIN de remise à zéro du prototype est 0000 : ce n'est PAS une sécurité de production.
+- Les fonctions complètes de comptes employés, permissions, fournisseurs/consignation, retours et inspection, rapprochement de caisse, audit sécurisé et synchronisation hors ligne restent à construire.
+- Le lecteur caméra dépend des autorisations et de la compatibilité du navigateur. La recherche manuelle reste disponible.
+- N'utilisez que des articles, clients et paiements fictifs pendant les tests.

@@ -33,7 +33,7 @@ small,.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;
 .labelprint{border:1px dashed #aaa;background:white;padding:8px;text-align:center;break-inside:avoid}
 .labelprint strong{font-size:13px;letter-spacing:1px}.labelprint svg{width:100%;height:55px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid #eee;padding:8px}
-.notice{background:#f0f0f0;border-left:4px solid #16834b;padding:10px;border-radius:8px;font-size:13px}.scan-result{background:linear-gradient(135deg,#e5f8ec,#f5fff8);border:2px solid #20a45a;border-radius:15px;padding:18px;margin-top:14px;color:#12452a;box-shadow:0 5px 18px #16834b18}.scan-result .scan-name{font-size:25px;font-weight:900;line-height:1.15;margin-bottom:8px}.scan-result .scan-price{font-size:27px;font-weight:900;color:#08783b;margin:10px 0}.scan-result .scan-meta{font-size:16px;font-weight:700;margin:5px 0}.scan-result .scan-status{display:inline-block;background:#16834b;color:white;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:800;margin-top:6px}.scan-result.unavailable{background:#fff0ef;border-color:#bd3333;color:#702020}.scan-result.unavailable .scan-price{color:#bd3333}.stat.green{background:#16834b}.expense-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.expense-amount{font-weight:900;color:#bd3333}.install-hint{background:#e7f6ed;border:1px solid #b9e5c9;padding:12px;border-radius:10px;color:#14552e}
+.notice{background:#f0f0f0;border-left:4px solid #16834b;padding:10px;border-radius:8px;font-size:13px}.scan-result{background:linear-gradient(135deg,#e5f8ec,#f5fff8);border:2px solid #20a45a;border-radius:15px;padding:18px;margin-top:14px;color:#12452a;box-shadow:0 5px 18px #16834b18}.scan-result .scan-name{font-size:25px;font-weight:900;line-height:1.15;margin-bottom:8px}.scan-result .scan-price{font-size:27px;font-weight:900;color:#08783b;margin:10px 0}.scan-result .scan-meta{font-size:16px;font-weight:700;margin:5px 0}.scan-result .scan-status{display:inline-block;background:#16834b;color:white;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:800;margin-top:6px}.scan-result.unavailable{background:#fff0ef;border-color:#bd3333;color:#702020}.scan-result.unavailable .scan-price{color:#bd3333}.stat.green{background:#16834b}.expense-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.expense-amount{font-weight:900;color:#bd3333}.install-hint{background:#e7f6ed;border:1px solid #b9e5c9;padding:12px;border-radius:10px;color:#14552e}.series-box{background:#f3faf5;border:1px solid #b8dfc5;border-radius:12px;padding:12px;margin-top:14px}.series-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.size-qty{background:#fff;border:1px solid #d6e5da;border-radius:9px;padding:9px;display:flex;align-items:center;gap:7px}.size-qty label{margin:0;display:flex;align-items:center;gap:6px;flex:1}.size-qty input[type=checkbox]{width:18px;height:18px}.size-qty input[type=number]{width:62px;padding:7px}.template-tools{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}.series-total{display:flex;justify-content:space-between;align-items:center;padding:12px;margin-top:10px;background:#102319;color:white;border-radius:9px}.series-total strong{font-size:24px;color:#71e39b}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media print{body *{visibility:hidden}#barcodePrint,#barcodePrint *{visibility:visible}#barcodePrint{position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(3,1fr)}.labelprint{border:1px dashed #aaa;margin:3px}}
 </style>
@@ -54,8 +54,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;b
 <section id="products" class="panel">
 <div class="card"><h2>Ajouter un modèle de vêtement</h2>
 <label>Nom du produit</label><input id="pName" placeholder="Ex. T-shirt polo noir">
-<div class="grid"><div><label>Catégorie</label><input id="pCat" placeholder="T-shirt"></div><div><label>Taille</label><input id="pSize" placeholder="L"></div><div><label>Couleur</label><input id="pColor" placeholder="Noir"></div><div><label>Quantité reçue</label><input id="pQty" type="number" min="1" value="1"></div><div><label>Prix d'achat (DA)</label><input id="pCost" type="number" min="0" value="0"></div><div><label>Prix de vente (DA)</label><input id="pPrice" type="number" min="0" value="0"></div></div>
-<div class="actions"><button class="primary" onclick="addProduct()">Créer les articles et codes</button></div></div>
+<div class="grid"><div><label>Catégorie</label><input id="pCat" placeholder="T-shirt"></div><div><label>Couleur</label><input id="pColor" placeholder="Noir"></div><div><label>Prix d'achat (DA) par pièce</label><input id="pCost" type="number" min="0" value="0"></div><div><label>Prix de vente (DA) par pièce</label><input id="pPrice" type="number" min="0" value="0"></div></div>
+<div class="series-box">
+<h3>ACHAT PAR SÉRIE — sélection rapide des tailles</h3>
+<p class="muted">Cochez les tailles reçues et indiquez la quantité pour chacune. Chaque pièce recevra son propre code-barres.</p>
+<div class="actions" style="margin-top:4px"><button type="button" class="secondary" onclick="selectDefaultSeries()">S → 2XL</button><button type="button" class="secondary" onclick="selectAllSeries()">Tout sélectionner</button><button type="button" class="secondary" onclick="clearSeries()">Effacer</button></div>
+<div id="seriesRows" class="series-rows"></div>
+<label>Ajouter des tailles personnalisées (séparées par des virgules)</label><div class="grid"><input id="customSizes" placeholder="XS, 3XL, 4XL"><button type="button" class="secondary" onclick="addCustomSizes()">Ajouter tailles</button></div>
+<div class="template-tools"><div><label>Mes séries enregistrées</label><select id="seriesTemplateSelect"><option value="">Choisir un modèle…</option></select></div><div class="actions"><button type="button" class="secondary" onclick="loadSeriesTemplate()">Charger</button><button type="button" class="secondary" onclick="saveSeriesTemplate()">Enregistrer cette série</button></div></div>
+<div class="series-total"><span>Total des pièces</span><strong id="seriesTotal">0</strong></div>
+</div>
+<div class="actions"><button class="primary" onclick="addProduct()">Créer la série et générer les codes</button></div></div>
 <div class="card"><h2>Inventaire</h2><div id="productList">Aucun article pour le moment.</div></div>
 </section>
 <section id="scan" class="panel">
@@ -86,18 +95,37 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;b
 <script>
 const KEY='benferdi_test_data_v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[],"debts":[],"next":1}');
-db.items ||= []; db.sales ||= []; db.debts ||= []; db.expenses ||= []; db.next ||= 1;
+db.items ||= []; db.sales ||= []; db.debts ||= []; db.expenses ||= []; db.templates ||= []; db.next ||= 1;
+let seriesSizes=['S','M','L','XL','2XL']; let seriesQty={S:1,M:1,L:1,XL:1,'2XL':1}; let selectedSizes=new Set(seriesSizes);
 let scanned=null,scannerStream=null,scanTimer=null;
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function money(n){return Number(n||0).toLocaleString('fr-FR')+' DA'}
 function id(){return 'BEN'+String(db.next++).padStart(6,'0')}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');if(b.dataset.tab==='labels')renderLabels()});
-function addProduct(){
- let name=pName.value.trim(),qty=Math.max(1,Math.min(500,Number(pQty.value)||1));
- if(!name){alert('Entrez le nom du produit.');return}
- for(let i=0;i<qty;i++)db.items.push({id:id(),name,cat:pCat.value.trim(),size:pSize.value.trim(),color:pColor.value.trim(),cost:Number(pCost.value)||0,price:Number(pPrice.value)||0,status:'available',created:new Date().toISOString()});
- save();pName.value='';pQty.value=1;alert(qty+' article(s) créé(s). Codes uniques générés.');
+function renderSeriesRows(){
+ const host=document.getElementById('seriesRows'); if(!host)return;
+ host.innerHTML=seriesSizes.map(size=>`<div class="size-qty"><label><input type="checkbox" ${selectedSizes.has(size)?'checked':''} onchange="toggleSeriesSize('${esc(size)}',this.checked)"><b>${esc(size)}</b></label><input aria-label="Quantité ${esc(size)}" type="number" min="1" max="500" value="${Math.max(1,Number(seriesQty[size])||1)}" ${selectedSizes.has(size)?'':'disabled'} onchange="setSeriesQty('${esc(size)}',this.value)"></div>`).join('');
+ const total=[...selectedSizes].reduce((n,z)=>n+Math.max(0,Math.min(500,Number(seriesQty[z])||0)),0); document.getElementById('seriesTotal').textContent=total;
+ const sel=document.getElementById('seriesTemplateSelect'); if(sel){const current=sel.value;sel.innerHTML='<option value="">Choisir un modèle…</option>'+db.templates.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');if(current!==''&&db.templates[current])sel.value=current;}
 }
+function toggleSeriesSize(size,on){if(on)selectedSizes.add(size);else selectedSizes.delete(size);renderSeriesRows()}
+function setSeriesQty(size,value){seriesQty[size]=Math.max(1,Math.min(500,Number(value)||1));renderSeriesRows()}
+function selectDefaultSeries(){seriesSizes=['S','M','L','XL','2XL',...seriesSizes.filter(x=>!['S','M','L','XL','2XL'].includes(x))];selectedSizes=new Set(['S','M','L','XL','2XL']);renderSeriesRows()}
+function selectAllSeries(){selectedSizes=new Set(seriesSizes);renderSeriesRows()}
+function clearSeries(){selectedSizes.clear();renderSeriesRows()}
+function addCustomSizes(){const vals=(customSizes.value||'').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);for(const z of vals){if(!seriesSizes.includes(z)){seriesSizes.push(z);seriesQty[z]=1}selectedSizes.add(z)}customSizes.value='';renderSeriesRows()}
+function saveSeriesTemplate(){if(!selectedSizes.size){alert('Sélectionnez au moins une taille.');return}const name=prompt('Nom de cette série (ex. NORMAL, LARGE, OVERSIZE) :');if(!name||!name.trim())return;db.templates.push({name:name.trim(),sizes:[...selectedSizes].map(size=>({size,qty:Math.max(1,Number(seriesQty[size])||1)}))});save();renderSeriesRows();alert('Modèle de série enregistré sur cet appareil.')}
+function loadSeriesTemplate(){const i=Number(seriesTemplateSelect.value);if(!Number.isInteger(i)||!db.templates[i]){alert('Choisissez un modèle de série.');return}selectedSizes.clear();for(const row of db.templates[i].sizes){if(!seriesSizes.includes(row.size))seriesSizes.push(row.size);seriesQty[row.size]=row.qty;selectedSizes.add(row.size)}renderSeriesRows()}
+function addProduct(){
+ let name=pName.value.trim(); if(!name){alert('Entrez le nom du produit.');return}
+ const rows=[...selectedSizes].map(size=>({size,qty:Math.max(0,Math.min(500,Number(seriesQty[size])||0))})).filter(x=>x.qty>0);
+ const total=rows.reduce((n,x)=>n+x.qty,0);if(!total){alert('Sélectionnez au moins une taille et une quantité supérieure à zéro.');return}if(total>1000){alert('Limite de 1 000 pièces par entrée. Faites plusieurs entrées.');return}
+ const deliveryId='LOT'+Date.now().toString(36).toUpperCase();let made=0;
+ for(const row of rows){for(let i=0;i<row.qty;i++){db.items.push({id:id(),deliveryId,name,cat:pCat.value.trim(),size:row.size,color:pColor.value.trim(),cost:Number(pCost.value)||0,price:Number(pPrice.value)||0,status:'available',created:new Date().toISOString()});made++}}
+ db.deliveries ||= [];db.deliveries.push({id:deliveryId,name,category:pCat.value.trim(),color:pColor.value.trim(),sizeBreakdown:rows,quantity:made,cost:Number(pCost.value)||0,price:Number(pPrice.value)||0,created:new Date().toISOString()});
+ save();pName.value='';pCat.value='';pColor.value='';pCost.value=0;pPrice.value=0;alert(`${made} article(s) créé(s) dans ${rows.length} taille(s). Chaque pièce possède un code unique. Référence de lot : ${deliveryId}`);
+}
+
 function render(){
  sStock.textContent=db.items.filter(x=>x.status==='available').length;
  sSales.textContent=db.sales.length;
@@ -149,7 +177,7 @@ function sellScanned(){
 function toggleDebt(){debtFields.style.display=payType.value==='debt'?'block':'none'}
 function collect(i){let d=db.debts[i],v=Number(prompt('Montant reçu (DA). Solde : '+d.balance));if(!Number.isFinite(v)||v<=0||v>d.balance){alert('Montant invalide.');return}d.balance-=v;d.payments.push({amount:v,date:new Date().toISOString()});save()}
 function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='benferdi-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
-function resetAll(){if(resetPin.value!=='0000'){alert('PIN incorrect. PIN prototype initial : 0000');return}if(!confirm('Attention : supprimer les articles, ventes et dettes de cet appareil ? Téléchargez une sauvegarde avant de continuer.'))return;backup();db={items:[],sales:[],debts:[],expenses:[],next:1};save();resetPin.value='';alert('Données de test réinitialisées.')}
+function resetAll(){if(resetPin.value!=='0000'){alert('PIN incorrect. PIN prototype initial : 0000');return}if(!confirm('Attention : supprimer les articles, ventes et dettes de cet appareil ? Téléchargez une sauvegarde avant de continuer.'))return;backup();db={items:[],sales:[],debts:[],expenses:[],templates:[],deliveries:[],next:1};save();resetPin.value='';alert('Données de test réinitialisées.')}
 let html5Scanner=null;
 async function startScan(){
  stopScan();
@@ -172,6 +200,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
 async function installApp(){if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;installBtn.style.display='none'}
 if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){installArea.textContent='BENFERDI est ouvert en mode application.'}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderSeriesRows();
 render();
 </script>
 </body></html>
